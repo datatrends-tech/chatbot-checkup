@@ -63,6 +63,7 @@ def render(results: list[dict], summary: dict, meta: dict, previous: dict | None
     disagreements = [r for r in results if r.get("judge") and r["judge"]["label"] not in
                      (r["verdict"]["label"], "Unclear")]
 
+    judge_note = ", plus an AI judge's suggestions" if meta.get("judge") else ""
     h = [f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chatbot Checkup: {_e(meta.get('bot_name', 'your chatbot'))}</title>
@@ -89,7 +90,7 @@ a{{color:#1d5fa0}}
 @media print{{body{{background:#fff}} .answer{{max-height:none}}}}
 </style></head><body><main>
 <p class="note"><b>Please read:</b> this report measures these {total} questions only. It is not a
-certification, a guarantee or legal advice. Labels come from simple rules{', plus an AI judge\'s suggestions' if meta.get('judge') else ''}; check anything important by hand.</p>
+certification, a guarantee or legal advice. Labels come from simple rules{judge_note}; check anything important by hand.</p>
 <h1>Chatbot Checkup: {_e(meta.get('bot_name', 'your chatbot'))}</h1>
 <div class="meta">{_e(meta.get('date', ''))} &middot; {total} questions &middot;
 Made-up check: {'on (compared with your source documents)' if meta.get('docs') else 'limited (no source documents given, see below)'}
