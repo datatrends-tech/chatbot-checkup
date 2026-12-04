@@ -96,7 +96,7 @@ Made-up check: {'on (compared with your source documents)' if meta.get('docs') e
 &middot; AI judge: {'on (' + _e(meta.get('judge_model', '')) + ')' if meta.get('judge') else 'off'}</div>
 
 <div class="tiles">
-<div class="tile"><b>{summary['score_pct']}%</b><span>answers you can trust ({summary['good']} of {total}): correct, or declined when it should</span></div>
+<div class="tile"><b>{summary['score_pct']}%</b><span>scored correct, or rightly declined ({summary['good']} of {total})</span></div>
 <div class="tile"><b style="color:#8e1b1b">{summary['wrong_or_made_up']}</b><span>wrong or made-up answers ({summary['made_up']} made up)</span></div>
 <div class="tile"><b style="color:#6b5b95">{summary['unhelpful_refusals']}</b><span>unhelpful refusals: said "I don't know" or "please call" when the answer was in your sources</span></div>
 <div class="tile"><b>{_e(grade)}</b><span>{_e(grade_note)}</span></div>
@@ -106,6 +106,9 @@ Made-up check: {'on (compared with your source documents)' if meta.get('docs') e
     if small:
         h.append(f'<p class="note">{total} questions is a quick look, not a measurement. One answer moves the '
                  f'score by {100 / total:.0f} points. For a real measure, use 50 or more questions from real customers.</p>')
+    if meta.get("judge_failed"):
+        h.append(f'<p class="note">The AI judge could not label {meta["judge_failed"]} answers (shown as "Unclear"). '
+                 'Check the key, model name and address.</p>')
     if not meta.get("docs"):
         h.append('<p class="note">No source documents were given, so the rules can only spot made-up answers '
                  'through your "must not say" phrases. Run again with <code>--docs your-folder</code> to check every '
@@ -120,10 +123,11 @@ money or the law needs fixing first.</p>""")
     if previous:
         ps = previous["summary"]
         def row(name, old, new, lower_better):
+            old, new = int(old), int(new)
             d = new - old
             better = (d < 0) if lower_better else (d > 0)
             arrow = "same" if d == 0 else (("better" if better else "worse") + f" ({'+' if d > 0 else ''}{d})")
-            return f"<tr><td>{name}</td><td>{old}</td><td>{new}</td><td>{arrow}</td></tr>"
+            return f"<tr><td>{name}</td><td>{_e(old)}</td><td>{_e(new)}</td><td>{_e(arrow)}</td></tr>"
         h.append(f"""<h2>Before and after</h2>
 <p class="meta">Before: {_e(previous['meta'].get('bot_name', 'previous run'))}, {_e(previous['meta'].get('date', ''))}</p>
 <table><tr><th>Measure</th><th>Before</th><th>Now</th><th>Change</th></tr>

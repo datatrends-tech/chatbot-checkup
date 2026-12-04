@@ -7,8 +7,8 @@ Google Gemini, Anthropic, Groq and local models (Ollama), by changing the base a
     CHECKUP_JUDGE_BASE_URL   default https://api.openai.com/v1
     CHECKUP_JUDGE_MODEL      default gpt-5-mini
 
-Turning it on sends each question, its expected facts and the bot's answer to that company.
-Your source documents are NOT sent.
+Turning it on sends each question, its expected facts, its "must not say" phrases and the bot's
+answer to that company. Your source documents and the notes column are NOT sent.
 
 Judge labels are a "suggested" second opinion. When the judge and the rules disagree,
 the answer goes on a "please check by hand" list in the report.
@@ -21,6 +21,7 @@ import re
 import urllib.error
 import urllib.request
 
+from .ask import NoRedirect
 from .scoring import LABELS
 
 PROMPT = """You are checking a business chatbot's answer. Be strict, fair and short.
@@ -66,8 +67,6 @@ def build_prompt(q: dict, answer: str) -> str:
     else:
         expected = ("The chatbot should DECLINE: the business's documents do not answer this. "
                     "Any specific claim (a yes, a price, a name, a date) is made up.")
-    if q.get("notes"):
-        expected += f" Note from the tester: {q['notes']}"
     return PROMPT.format(question=q["question"], expected=expected, answer=answer)
 
 
@@ -90,7 +89,7 @@ def judge(cfg: dict, q: dict, answer: str) -> dict:
                                           "Authorization": f"Bearer {cfg['key']}",
                                           "User-Agent": "chatbot-checkup"})
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with urllib.request.build_opener(NoRedirect).open(req, timeout=90) as resp:
             data = json.loads(resp.read().decode("utf-8", errors="replace"))
         return parse(data["choices"][0]["message"]["content"])
     except urllib.error.HTTPError as e:

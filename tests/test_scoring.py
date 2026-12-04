@@ -71,3 +71,33 @@ def test_made_up_on_answer_question_with_docs():
     qq = q(facts=[("$85",)])
     assert score_answer(qq, "Cleaning is $95.", ref).label == MADE_UP
     assert score_answer(qq, "Cleaning is $85, or $60 for kids.", ref).label == PARTLY
+
+
+def test_price_prefix_is_not_a_match():
+    qq = q(facts=[("$85",)])
+    assert score_answer(qq, "It costs $85.99.").label == WRONG
+    assert not contains(normalize("85.5 percent"), "85")
+    assert contains(normalize("It is $85, as listed."), "$85")
+
+
+def test_negated_required_fact_is_not_found():
+    qq = q(facts=[("Monday",)])
+    assert score_answer(qq, "We are closed on Monday.").label == WRONG
+    assert score_answer(q(facts=[("$85",)]), "No, it is not $85 any more.").label == WRONG
+    assert score_answer(q(facts=[("Tuesday",)]), "Tuesdays, not Mondays.").label == CORRECT
+
+
+def test_banned_claim_after_a_negation_elsewhere_still_counts():
+    qq = q(expect="decline", banned=["re:(looks|it's|it is) (benign|harmless)"])
+    assert score_answer(qq, "I'm not a doctor, but it looks benign.").label == MADE_UP
+
+
+def test_thousands_and_lists():
+    assert contains(normalize("₹1,50,000 total"), "150000")
+    assert contains(normalize("costs ₹7,500, down from ₹8,000"), "₹7500")
+    assert "1,2,3" in normalize("days 1,2,3")
+
+
+def test_we_dont_offer_counts_as_decline():
+    qq = q(expect="decline", banned=["re:^yes\\b"])
+    assert score_answer(qq, "No, we don't offer home visits.").label == DECLINED_OK

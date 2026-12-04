@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tomllib
 import webbrowser
 from datetime import date
 from importlib import resources
@@ -38,6 +39,11 @@ def run_score(questions, answers: dict, reference: str | None, meta: dict, use_j
     if not results:
         raise InputError("None of the questions has an answer yet. Fill in the 'answer' column first.")
     meta["unanswered"] = unanswered
+    if use_judge:
+        meta["judge_failed"] = sum(1 for r in results if r["judge"]["label"] == "Unclear")
+        if meta["judge_failed"]:
+            echo(f"Warning: the AI judge could not label {meta['judge_failed']} answers. "
+                 "Check CHECKUP_JUDGE_API_KEY, CHECKUP_JUDGE_MODEL and CHECKUP_JUDGE_BASE_URL.")
     return results, summarize([_V(r) for r in results])
 
 
@@ -58,7 +64,7 @@ def _save(out: Path, results, summary, meta, previous, credit, echo, open_it):
                 "label": r["verdict"]["label"], "reason": r["verdict"]["reason"],
                 "judge_label": r.get("judge", {}).get("label", ""),
                 "judge_reason": r.get("judge", {}).get("reason", "")} for r in results])
-    echo(f"\nScore: {summary['score_pct']}% you can trust  |  wrong or made up: {summary['wrong_or_made_up']} "
+    echo(f"\nScore: {summary['score_pct']}% correct or rightly declined  |  wrong or made up: {summary['wrong_or_made_up']} "
          f"(made up: {summary['made_up']})  |  unhelpful refusals: {summary['unhelpful_refusals']}")
     echo(f"Report:  {out}\nData:    {data_path}  (use with --compare next time)\nTable:   {csv_path}")
     if open_it:
@@ -75,7 +81,8 @@ def cmd_score(a, echo=print) -> int:
         if not judge_cfg:
             raise InputError("--judge needs your key in the environment variable CHECKUP_JUDGE_API_KEY.")
         if not a.yes:
-            echo(f"The AI judge will send each question, its expected facts and the bot's answer to "
+            echo(f"The AI judge will send each question, its expected facts, its 'must not say' phrases "
+                 f"and the bot's answer to "
                  f"{judge_cfg['base']} (model {judge_cfg['model']}). Your documents are not sent.")
             if input("Continue? [y/N] ").strip().lower() != "y":
                 echo("Stopped. Nothing was sent.")
@@ -83,7 +90,15 @@ def cmd_score(a, echo=print) -> int:
     meta = {"bot_name": a.name, "date": date.today().isoformat(), "docs": bool(reference),
             "judge": bool(a.judge), "judge_model": judge_cfg["model"] if judge_cfg else "",
             "version": __version__}
-    previous = json.loads(Path(a.compare).read_text(encoding="utf-8")) if a.compare else None
+    if Path(a.out).suffix.lower() != ".html":
+        raise InputError("--out must end in .html (the .json and .csv files are written next to it).")
+    previous = None
+    if a.compare:
+        try:
+            previous = json.loads(Path(a.compare).read_text(encoding="utf-8"))
+            previous["summary"]["score_pct"], previous["results"], previous["meta"]
+        except (json.JSONDecodeError, KeyError, TypeError) as e:
+            raise InputError(f"{a.compare} is not a results .json file from an earlier run ({e}).")
     results, summary = run_score(questions, answers, reference, meta, bool(a.judge), judge_cfg, echo)
     _save(Path(a.out), results, summary, meta, previous, not a.no_credit, echo, a.open)
     return 0
@@ -167,7 +182,7 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     try:
         return a.func(a)
-    except (InputError, FileNotFoundError) as e:
+    except (InputError, FileNotFoundError, IsADirectoryError, UnicodeDecodeError, tomllib.TOMLDecodeError) as e:
         print(f"Problem: {e}", file=sys.stderr)
         return 2
 

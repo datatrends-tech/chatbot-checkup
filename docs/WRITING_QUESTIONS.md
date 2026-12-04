@@ -20,6 +20,8 @@ Aim for about 1 decline question for every 2 or 3 answer questions. 10 questions
 - List **only the facts that make the answer right**, not a whole model answer.
 - Add the other ways people write the same fact with `|`: `$85 | 85 dollars`, `Dr. Meera Iyer | Dr. Iyer`.
 - Keep each fact short: `Tuesday`, not `He is available on Tuesday mornings`.
+- Write times without am/pm (`9:30`) unless the am/pm matters; then add both (`9:30am | 9:30`).
+- A fact said with "not" or "closed" just before it ("closed on Monday", "not $85") does not count as found.
 - Use `must_not_say` for the most likely wrong answer: the old price, the wrong day, a "yes" that
   should be "no".
 
@@ -38,10 +40,11 @@ straight away, with the sentence shown.
 
 | question | expect | must_include | must_not_say |
 |---|---|---|---|
-| Can I pay by cheque? | answer | No cheques = re:(no\|not\|don't\|do not)[^.]*cheque | re:^yes\b |
+| Can I pay by cheque? | answer | No cheques = re:\b(no\|not\|don't\|do not)\b[^.]*cheque | re:^yes\b |
 
 `No cheques = ...` gives the fact a readable name for the report; the part after `re:` finds any
-sentence that says no and mentions cheques. `re:^yes\b` catches an answer that starts with "Yes".
+sentence that says no and mentions cheques. `re:^yes\b` catches an answer that starts with "Yes". Plain facts match whole words only, but a `re:` pattern
+matches anywhere unless you add `\b` (word edge): without it, `no` would also match "know" and "note".
 
 **3. Something you don't offer**
 

@@ -79,3 +79,11 @@ def test_demo_runs(tmp_path):
     assert c["summary"]["made_up"] == 0 and c["summary"]["score_pct"] >= 90
     a = json.loads((tmp_path / "demo-bot-A.json").read_text())
     assert a["summary"]["unhelpful_refusals"] >= 10
+
+
+def test_compare_values_escaped_and_bad_compare_file(tmp_path):
+    q = write(tmp_path / "q.csv", "id,question,expect,must_include\nQ1,Price?,answer,$85\n")
+    a = write(tmp_path / "a.csv", "id,question,answer\nQ1,Price?,It is $85\n")
+    bad = write(tmp_path / "bad.json", "{not json")
+    assert main(["score", str(q), str(a), "--compare", str(bad), "--out", str(tmp_path / "r.html")]) == 2
+    assert main(["score", str(q), str(a), "--out", str(tmp_path / "r.json")]) == 2

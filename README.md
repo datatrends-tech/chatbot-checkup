@@ -23,23 +23,26 @@ You need Python 3.11 or newer ([python.org](https://www.python.org/downloads/); 
 "Add python.exe to PATH").
 
 ```
-pip install git+https://github.com/datatrends-tech/chatbot-checkup
-chatbot-checkup demo --open
+python -m pip install git+https://github.com/datatrends-tech/chatbot-checkup
+python -m chatbot_checkup demo --open
 ```
 
-The demo scores three real, recorded chatbots answering 30 questions about **Sunrise Dental Clinic**,
-a fictional clinic: a plain chatbot with no documents, a quickly built document bot, and a properly
+(This needs [git](https://git-scm.com/downloads) installed. `--open` opens the report in your browser.
+Once installed, `chatbot-checkup` works as a shorter command on most computers.)
+
+The demo scores answers recorded on 29 Nov 2026 from three chatbots (all built on Claude Haiku 5.5) answering
+30 questions about **Sunrise Dental Clinic**, a fictional clinic: a plain chatbot with no documents, a quickly built document bot, and a properly
 built one. Open `checkup-demo/demo-bot-C.html` to see the full report, including a before-and-after
 comparison with Bot B.
 
-| Bot | Answers you can trust | Wrong or made up | Unhelpful refusals |
+| Bot | Scored correct, or rightly declined | Wrong or made up | Unhelpful refusals |
 |---|---|---|---|
 | A: plain chatbot, no documents | 40% | 2 | 16 |
 | B: documents, built quickly | 90% | 2 | 0 |
 | C: documents, built properly | 97% | 0 | 0 |
 
-Bot A rarely lies, but it sends 16 of 20 customers to the phone. Bot B sounds just as confident when it
-quotes last year's price.
+Bot A rarely lies, but on 16 of its 20 answerable questions it sends the customer to the phone. Bot B sounds
+just as confident when it quotes last year's price.
 
 ## Check your own chatbot in 3 steps
 
@@ -58,8 +61,8 @@ quotes last year's price.
 - `must_not_say`: phrases that make the answer wrong.
 
 Read [How to write good test questions](docs/WRITING_QUESTIONS.md) first; it takes five minutes and
-makes the result much more useful. Add the [10 trick questions](packs/trick-questions.csv) that suit
-your business.
+makes the result much more useful. Copy in the rows from the [10 trick questions](packs/trick-questions.csv) that suit
+your business (each row's notes say when to keep or change it).
 
 **2. Get your bot's answers.** Either by hand, for any chat window on any website:
 
@@ -103,8 +106,8 @@ chatbot-checkup score questions.csv answers.csv --docs my-documents/ --judge
 ```
 
 The judge's labels are marked "suggested". Where the rules and the judge disagree, the answer goes on
-a "please check by hand" list. **The judge sends each question, its expected facts and the bot's
-answer to that AI company. Your documents are not sent.** It asks before sending.
+a "please check by hand" list. **The judge sends each question, its expected facts, its "must not say" phrases and the
+bot's answer to that AI company. Your documents and notes are not sent.** It asks before sending.
 
 ## What the score means, and what it doesn't
 
