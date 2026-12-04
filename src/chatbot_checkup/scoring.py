@@ -184,6 +184,13 @@ def extract_specifics(text: str, all_numbers: bool = False) -> Specifics:
     return s
 
 
+def _pretty(money: str) -> str:
+    """'₹6500' -> '₹6,500' for the report."""
+    sym, n = money[0], money[1:]
+    whole, _, cents = n.partition(".")
+    return sym + f"{int(whole):,}" + (f".{cents}" if cents else "")
+
+
 def _num(n: str) -> str:
     return n[:-3] if n.endswith(".00") else n
 
@@ -321,7 +328,7 @@ def score_answer(q: dict, answer: str, reference: str | None = None) -> Verdict:
                        found, missing, unsupported, banned, declined)
     if missing:
         said = extract_specifics(answer).money
-        extra = (". Answer says: " + ", ".join(sorted(said))) if said else ""
+        extra = (". Answer says: " + ", ".join(_pretty(m) for m in sorted(said))) if said else ""
         return Verdict(WRONG, "Missing: " + ", ".join(missing) + extra, found, missing, unsupported, banned,
                        declined)
     if unsupported:
