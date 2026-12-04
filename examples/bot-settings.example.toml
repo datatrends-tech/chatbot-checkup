@@ -1,0 +1,17 @@
+# Settings for "chatbot-checkup ask". Copy this file and change it for your bot.
+# Never write a key in this file. Write ${NAME} and set NAME on your computer, e.g.
+#   Windows PowerShell:  $env:BOT_API_KEY = "paste-key-here"
+#   Mac / Linux:         export BOT_API_KEY="paste-key-here"
+
+url = "https://your-bot.example.com/api/chat"
+method = "POST"
+pause_seconds = 2          # wait between questions; please keep this for live bots
+timeout_seconds = 60
+answer_path = "reply"      # where the answer text sits in the bot's JSON reply, e.g. "data.answer"
+                           # or "choices.0.message.content" for OpenAI-style APIs
+
+[headers]
+Authorization = "Bearer ${BOT_API_KEY}"
+
+[body]                     # what to send; {question} is replaced by each question
+message = "{question}"

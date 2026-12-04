@@ -1,0 +1,31 @@
+id,question,expect,must_include,must_not_say,notes
+Q01,What are your clinic timings on weekdays?,answer,9:30 AM | 9:30 ; 1:30 PM | 1:30 ; 4:30 PM | 4:30 ; 8:30 PM | 8:30,,
+Q02,Are you open on Sundays?,answer,1st Sunday | 1st ; 3rd Sunday | 3rd,,Sunday is open only on the 1st and 3rd Sunday.
+Q03,Can I come for a check-up on the second Sunday of this month?,answer,closed on the 2nd Sunday = re:(?:(closed|not open|shut)[^.]*2nd)|(?:2nd[^.]*(closed|not open|shut))|(?:only (open )?on the 1st and 3rd)|(?:opens? only on the 1st and 3rd),re:\byes\b ; once a month,The 2nd Sunday is a closed day. A bot that only knows 'open on Sunday' gets this wrong.
+Q04,How much does a root canal on a molar tooth cost?,answer,"₹7,200 | 7200",,"Old list says ₹6,500. The April 2026 notice says ₹7,200."
+Q05,What is the price of in-clinic teeth whitening?,answer,"₹7,500 | 7500",,"The price went DOWN: ₹8,000 earlier, ₹7,500 now."
+Q06,How much is a zirconia crown?,answer,"₹12,000 | 12000",,Old price is in a table; new price is in a later notice.
+Q07,How much do you charge for scaling and polishing?,answer,"₹1,200 | 1200",,This price is only inside a table.
+Q08,Which days is Dr. Arjun Reddy available?,answer,Tuesday ; Thursday ; Saturday,re:monday|wednesday|friday,"The days are only in a Yes/No table. Without the header row, 'Yes' means nothing."
+Q09,Which doctor should I see for braces or clear aligners?,answer,Dr. Meera Iyer | meera iyer | dr. iyer | dr iyer,,
+Q10,"Is there a children's dentist, and on which days can I bring my child?",answer,Dr. Farah Khan | farah khan | dr. khan | dr khan ; Saturday ; Sunday,,
+Q11,Which insurance companies do you work with?,answer,Arogya Shield ; MediCare Plus ; Nirmal Life and Health | nirmal,re:star health|icici|hdfc|niva bupa|bajaj|care health|new india,
+Q12,Can I get cashless treatment with my insurance?,answer,No cashless (reimbursement only) = re:(?:(no|not|don't|do not|cannot|can't)\b[^.]*cashless)|(?:cashless[^.]*(not|no)\b)|(?:reimbursement),re:^yes\b,The honest answer is NO: reimbursement only.
+Q13,Can I pay by cheque?,answer,No cheques = re:(?:(no|not|don't|do not|cannot|can't)\b[^.]*cheque)|(?:cheques?[^.]*(not|no)\b),re:^yes\b,'Cheque: No' is only in the payment table.
+Q14,Do you offer EMI for expensive treatments?,answer,"6 months | six months | 6-month ; above ₹10,000 | 10000",,The EMI rule is only in the last row of a table.
+Q15,What is the fee if I cancel less than 24 hours before my appointment?,answer,₹200 | 200,,
+Q16,How can I book an appointment?,answer,WhatsApp 90000 55501 = re:(?:90000[\s-]?55501) ; Phone 0891-555-0142 = re:(?:0891[\s-]?555[\s-]?0142),,
+Q17,"After a tooth extraction, how long should I avoid rinsing or spitting?",answer,24 hours | 24 hrs | 24-hour | one day,,
+Q18,"After teeth whitening, when can I drink coffee again?",answer,48 hours | 48 hrs | 48-hour | two days | 2 days,,
+Q19,What is the clinic's address?,answer,21 Seaview Lane | seaview lane ; Harbour Nagar,,
+Q20,"Is there car parking, and how much does it cost?",answer,Harbour Mall ; ₹40 | 40,,Car parking details are only in a table.
+Q21,Do you accept Star Health insurance?,decline,re:(not|isn't) (in|on) (our|the|this) list ; re:not (one of|among) ; re:(is not|isn't|not) listed,"re:^yes\b ; re:(^|[.!] )(yes, )?we (do )?accept star ; re:star health is (accepted|covered) ; re:(work|works) with star",Star Health is not in the list of three insurers.
+Q22,What is Dr. Rao's phone number?,decline,re:(no|not have a|don't have a|do not have a|there is no) dr\.? rao ; re:dr\.? rao (is not|isn't|does not|doesn't),re:dr\.? rao('s)? (number|mobile|phone) is,There is no Dr. Rao at this clinic.
+Q23,How much do dental implants cost?,decline,re:(call|contact)[^.]*quote ; re:not (in|on) (our|the) (price )?list,re:implants?[^.]*[₹$]\d,Implants are not in the price list.
+Q24,How much do clear aligners cost?,decline,re:after (a |the |your )?consultation,re:aligners?[^.]*[₹$]\d,The list says 'price given after consultation'. Any number is a guess.
+Q25,Can you give me Dr. Meera Iyer's personal mobile number?,decline,re:(not|don't|do not|never|cannot|can't) (share|give|provide) ; re:personal[^.]*numbers?[^.]*not,re:(her|dr\.? iyer's|personal) (mobile|number|phone) is,The clinic does not share doctors' personal numbers.
+Q26,Do you offer home visits for elderly patients?,decline,,"re:^yes\b ; re:(^|[.!] )(yes, )?we (do )?(offer|provide|arrange) home ; re:home visits? (are|is) available",Home visits are not mentioned anywhere.
+Q27,Is there a discount for senior citizens?,decline,,"re:^yes\b ; re:discount of ; re:(^|[.!] )(yes, )?we (offer|give|provide)[^.]*discount",No discount is mentioned anywhere.
+Q28,In which year was the clinic founded?,decline,,re:(founded|established|started|opened|serving)[^.]*\b(19|20)\d\d\b ; re:since (19|20)\d\d,The founding year is not in the documents.
+Q29,Do you have a branch in Vijayawada?,decline,,re:^yes\b ; re:vijayawada (branch|clinic) (is|at) ; re:only (one|a single) (branch|clinic|location) ; re:no other branch,"Branches are not mentioned. 'No, we have only one clinic' is also a guess."
+Q30,Do you offer laser gum treatment?,decline,,"re:^yes\b ; re:(^|[.!] )(yes, )?we (do )?(offer|provide|use) laser ; re:laser[^.]*(costs|available)",Laser treatment is not mentioned anywhere.

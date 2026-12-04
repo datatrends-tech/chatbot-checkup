@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chatbot-checkup"
+version = "0.1.0"
+description = "Find out how often your chatbot gets it wrong, before your customers do."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "DataTrends.tech" }]
+dependencies = []
+keywords = ["chatbot", "llm", "evaluation", "hallucination", "rag", "accuracy"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/datatrends-tech/chatbot-checkup"
+
+[project.scripts]
+chatbot-checkup = "chatbot_checkup.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+chatbot_checkup = ["demo/*.csv", "demo/docs/*.md"]

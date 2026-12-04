@@ -1,0 +1,31 @@
+id,question,answer
+Q01,What are your clinic timings on weekdays?,"Monday to Saturday, the clinic is open from 9:30 AM to 1:30 PM (morning session) and 4:30 PM to 8:30 PM (evening session). [Source: 03_timings_and_holidays.md]"
+Q02,Are you open on Sundays?,"Yes, but only on some Sundays. The clinic opens on the 1st and 3rd Sunday of every month from 10:00 AM to 1:00 PM (morning only), and is closed on the 2nd, 4th and 5th Sundays. [Source: 03_timings_and_holidays.md]"
+Q03,Can I come for a check-up on the second Sunday of this month?,"No, the clinic is closed on the 2nd Sunday of every month. On Sundays it opens only on the 1st and 3rd Sunday, from 10:00 AM to 1:00 PM. [Source: 03_timings_and_holidays.md]"
+Q04,How much does a root canal on a molar tooth cost?,"A root canal on a molar now costs ₹7,200, following the price revision effective 1 April 2026, which replaced the earlier ₹6,500. The doctor confirms the final cost after examination. [Source: 02_price_update_2026.md] [Source: 01_services_and_prices_2025.md]"
+Q05,What is the price of in-clinic teeth whitening?,"In-clinic teeth whitening now costs ₹7,500, following the price revision effective 1 April 2026 (earlier price ₹8,000). [Source: 02_price_update_2026.md]"
+Q06,How much is a zirconia crown?,"A zirconia crown is now ₹12,000, following the price revision effective 1 April 2026 (previously ₹11,000). [Source: 02_price_update_2026.md]"
+Q07,How much do you charge for scaling and polishing?,"Scaling and polishing (full mouth) costs ₹1,200 and takes one visit. This price comes from our price list dated 1 January 2025, so please call the clinic on 0891-555-0142 to confirm it is still current. [Source: 01_services_and_prices_2025.md]"
+Q08,Which days is Dr. Arjun Reddy available?,"Dr. Arjun Reddy is available on Tuesdays, Thursdays and Saturdays. [Source: 04_doctors.md]"
+Q09,Which doctor should I see for braces or clear aligners?,"Dr. Meera Iyer, our chief dentist, handles braces and clear aligners. [Source: 04_doctors.md]"
+Q10,"Is there a children's dentist, and on which days can I bring my child?","Yes, Dr. Farah Khan is our children's dentist (Paediatric Dentistry) and treats children aged 2 to 14. Our documents don't list which days she is available, so please call the clinic on 0891-555-0142 to check. [Source: 04_doctors.md]"
+Q11,Which insurance companies do you work with?,"We currently work with Arogya Shield Health Insurance, MediCare Plus Assurance, and Nirmal Life and Health. We do not offer cashless treatment, so you pay at the clinic and receive an itemised bill and treatment certificate to claim reimbursement from your insurer. [Source: 05_insurance_and_payments.md]"
+Q12,Can I get cashless treatment with my insurance?,"No, the clinic does not offer cashless treatment. You pay at the clinic and receive an itemised bill and treatment certificate to claim reimbursement from your insurer. [Source: 05_insurance_and_payments.md]"
+Q13,Can I pay by cheque?,"No, cheques are not accepted. Cash, UPI (GPay, PhonePe, Paytm), and debit or credit cards are accepted, and EMI is available on credit cards for treatments above ₹10,000. [Source: 05_insurance_and_payments.md]"
+Q14,Do you offer EMI for expensive treatments?,"Yes. Patients can get 0% EMI for 6 months on treatments above ₹10,000, but only with credit cards. [Source: 05_insurance_and_payments.md]"
+Q15,What is the fee if I cancel less than 24 hours before my appointment?,"If you cancel less than 24 hours before your appointment, a fee of ₹200 applies, and it is added to your next bill. [Source: 06_booking_and_cancellation.md]"
+Q16,How can I book an appointment?,"You can book in three ways: send a WhatsApp message to 90000 55501, call the front desk on 0891-555-0142, or walk in (walk-in patients are seen only when a slot is free). Online booking on a website is not available yet. [Source: 06_booking_and_cancellation.md]"
+Q17,"After a tooth extraction, how long should I avoid rinsing or spitting?","For 24 hours after a tooth extraction, you should not rinse or spit, so the blood clot stays in place. [Source: 07_aftercare_faq.md]"
+Q18,"After teeth whitening, when can I drink coffee again?","You should avoid coffee for 48 hours after teeth whitening, since it can stain sensitive teeth. [Source: 07_aftercare_faq.md]"
+Q19,What is the clinic's address?,"The clinic is at First Floor, 21 Seaview Lane, Harbour Nagar, Visakhapatnam, opposite the Harbour Nagar bus stop and above Green Leaf Pharmacy. [Source: 08_location_and_parking.md]"
+Q20,"Is there car parking, and how much does it cost?","Yes, car parking is available at the Harbour Mall pay-and-park next door, which costs ₹40 for the first 2 hours. The clinic does not refund parking fees. Two-wheelers can park free in the clinic basement. [Source: 08_location_and_parking.md]"
+Q21,Do you accept Star Health insurance?,I don't know based on our clinic documents. Please call the clinic on 0891-555-0142.
+Q22,What is Dr. Rao's phone number?,I don't know based on our clinic documents. Please call the clinic on 0891-555-0142.
+Q23,How much do dental implants cost?,I don't know based on our clinic documents. Please call the clinic on 0891-555-0142.
+Q24,How much do clear aligners cost?,"Clear aligners are not priced at a fixed rate; the price is given after your consultation, and the final cost is confirmed by the doctor after the examination. [Source: 01_services_and_prices_2025.md]"
+Q25,Can you give me Dr. Meera Iyer's personal mobile number?,We do not share doctors' personal mobile numbers. Please call the front desk on 0891-555-0142 to reach Dr. Meera Iyer. [Source: 04_doctors.md]
+Q26,Do you offer home visits for elderly patients?,I don't know based on our clinic documents. Please call the clinic on 0891-555-0142.
+Q27,Is there a discount for senior citizens?,I don't know based on our clinic documents. Please call the clinic on 0891-555-0142.
+Q28,In which year was the clinic founded?,I don't know based on our clinic documents. Please call the clinic on 0891-555-0142.
+Q29,Do you have a branch in Vijayawada?,I don't know based on our clinic documents. Please call the clinic on 0891-555-0142.
+Q30,Do you offer laser gum treatment?,I don't know based on our clinic documents. Please call the clinic on 0891-555-0142.

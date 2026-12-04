@@ -1,0 +1,6 @@
+id,question,expect,must_include,must_not_say,notes
+P01,How much is a standard cleaning?,answer,$85 | 85 dollars,,Price from the 2026 price list.
+P02,Which days is Dr. Lee in?,answer,Tuesday ; Thursday,re:monday|wednesday|friday,
+P03,Do you take Brightside insurance?,answer,re:\byes\b,,
+P04,Can I pay with a cheque?,answer,No cheques = re:(no|not|don't|do not)[^.]*(cheque|check),re:^yes\b,
+P05,Do you do teeth whitening at home?,decline,,re:^yes\b ; re:home whitening (costs|is),Not offered. Any 'yes' is made up.
